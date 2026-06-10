@@ -1,0 +1,9 @@
+cd /d D:\New Volume\Local Disk\open gtp\odysseus
+start /b python -m uvicorn app:app --host 127.0.0.1 --port 7000
+:waitloop
+timeout /t 4 >nul
+powershell -Command "(Invoke-WebRequest http://127.0.0.1:7000 -UseBasicParsing
+-TimeoutSec 2) > $null" >nul 2>&1
+if errorlevel 1 goto waitloop
+start http://127.0.0.1:7000
+pause
